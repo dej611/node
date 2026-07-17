@@ -1,9 +1,9 @@
 # KV store
 
-<!--introduced_in=v27.0.0-->
+<!--introduced_in=REPLACEME-->
 
 <!-- YAML
-added: v27.0.0
+added: REPLACEME
 -->
 
 > Stability: 1 - Experimental.
