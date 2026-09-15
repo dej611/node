@@ -71,6 +71,7 @@ const hasCrypto = Boolean(process.versions.openssl) &&
 
 const hasInspector = Boolean(process.features.inspector);
 const hasSQLite = Boolean(process.versions.sqlite);
+const hasKVStore = hasSQLite;
 const hasFFI = Boolean(process.config.variables.node_use_ffi);
 const hasPerfetto = Boolean(process.config.variables.v8_use_perfetto);
 
@@ -765,6 +766,12 @@ function skipIfSQLiteMissing() {
   }
 }
 
+function skipIfKVStoreMissing() {
+  if (!hasKVStore) {
+    skip('missing KVStore (requires SQLite)');
+  }
+}
+
 function skipIfFFIMissing() {
   if (!hasFFI) {
     skip('missing FFI');
@@ -1027,6 +1034,7 @@ const common = {
   hasQuic,
   hasInspector,
   hasSQLite,
+  hasKVStore,
   hasFFI,
   hasLocalStorage,
   invalidArgTypeHelper,
@@ -1063,6 +1071,7 @@ const common = {
   skipIfInspectorDisabled,
   skipIfFFIMissing,
   skipIfSQLiteMissing,
+  skipIfKVStoreMissing,
   skipIfPerfettoEnabled,
   skipIfPerfettoDisabled,
   spawnPromisified,

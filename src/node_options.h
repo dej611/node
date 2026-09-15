@@ -212,6 +212,7 @@ class EnvironmentOptions : public Options {
   DEFINE_BOOL_FIELD(experimental_web_worker) = EXPERIMENTALS_DEFAULT_VALUE;
   DEFINE_BOOL_FIELD(experimental_websocket) = true;
   DEFINE_BOOL_FIELD(experimental_sqlite) = HAVE_SQLITE;
+  DEFINE_BOOL_FIELD(experimental_kvstore) = HAVE_SQLITE && EXPERIMENTALS_DEFAULT_VALUE;
   DEFINE_BOOL_FIELD(experimental_stream_iter) = EXPERIMENTALS_DEFAULT_VALUE;
   DEFINE_BOOL_FIELD(experimental_vfs) = EXPERIMENTALS_DEFAULT_VALUE;
   DEFINE_BOOL_FIELD(webstorage) = HAVE_SQLITE;

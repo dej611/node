@@ -674,6 +674,11 @@ EnvironmentOptionsParser::EnvironmentOptionsParser() {
             BOOL_FIELD(experimental_sqlite),
             kAllowedInEnvvar,
             HAVE_SQLITE);
+  AddOption("--experimental-kvstore",
+            "experimental node:kvstore module",
+            &EnvironmentOptions::experimental_kvstore,
+            kAllowedInEnvvar,
+            HAVE_SQLITE);
   AddOption("--experimental-stream-iter",
             "experimental iterable streams API (node:stream/iter)",
             BOOL_FIELD(experimental_stream_iter),
